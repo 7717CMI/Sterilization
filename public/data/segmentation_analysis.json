@@ -1,0 +1,55 @@
+{
+  "Global": {
+    "By Type": {
+      "Sterilization Equipment": {
+        "Radiation Sterilization": {},
+        "Heat Sterilization": {},
+        "Chemical Sterilization": {},
+        "Others (Filtration Steam etc.)": {}
+      },
+      "Pasteurization Equipment": {
+        "Thermal Pasteurization Equipment": {},
+        "Non-Thermal Pasteurization Equipment": {},
+        "Hybrid Pasteurization Equipment": {}
+      }
+    },
+    "By Processing Technology": {},
+    "By Automation Level": {},
+    "By Application": {},
+    "By Region": {
+      "North America": {
+        "U.S.": {},
+        "Canada": {}
+      },
+      "Europe": {
+        "U.K.": {},
+        "Germany": {},
+        "Italy": {},
+        "Spain": {},
+        "Russia": {},
+        "France": {},
+        "Rest of Europe": {}
+      },
+      "Asia Pacific": {
+        "China": {},
+        "India": {},
+        "Japan": {},
+        "South Korea": {},
+        "ASEAN": {},
+        "Australia": {},
+        "Rest of Asia Pacific": {}
+      },
+      "Middle East & Africa": {
+        "GCC": {},
+        "South Africa": {},
+        "Rest of Middle East & Africa": {}
+      },
+      "Latin America": {
+        "Brazil": {},
+        "Argentina": {},
+        "Mexico": {},
+        "Rest of Latin America": {}
+      }
+    }
+  }
+}
