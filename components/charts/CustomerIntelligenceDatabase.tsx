@@ -6,10 +6,11 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 interface CustomerData {
   // Customer Information
   customerName: string
-  businessType: string
-  coreBusinessActivities: string
+  typeOfBusiness: string
+  primaryApplicationSegment: string
+  facilityType: string
+  numberOfProcessingLines: string
   geographicPresence: string
-  vehicleCategoriesHandled: string
   // Contact Details
   keyContactPerson: string
   designation: string
@@ -17,275 +18,329 @@ interface CustomerData {
   phoneNumber: string
   linkedInProfile: string
   websiteUrl: string
-  // Professional Drivers (for Proposition 2)
-  primaryBusinessObjective: string
-  keyPainPoints: string
-  upcomingTriggersAndInitiatives: string
-  // Purchasing Behaviour Metrics (for Proposition 3)
-  vendorSelectionCriteria: string
-  preferredVendorType: string
-  contractDurationPreference: string
-  // Solution Requirements (for Proposition 3)
-  preferredSolutionType: string
-  preferredDeploymentModel: string
-  performanceExpectations: string
-  // CMI Insights (for Proposition 3)
-  customerBenchmarking: string
-  additionalComments: string
+  // Procurement & Purchase Metrics (Proposition 2+)
+  annualEquipmentBudget?: string
+  typicalEquipmentPurchased?: string
+  averageProcurementLeadTime?: string
+  replacementCycle?: string
+  // Digital & Technology Adoption Metrics (Proposition 3)
+  levelOfAutomation?: string
+  percentageWithPLCSCADA?: string
+  dataIntegrationScore?: string
+  predictiveMaintenanceAdoption?: string
+  cybersecurityReadiness?: string
+  // Future Demand & Expansion Metrics (Proposition 3)
+  plannedCapacityExpansion?: string
+  expectedNewMachineryPurchases?: string
+  newFacilityPlanned?: string
+  longTermOpportunityScore?: string
+  // CMI Insights (Proposition 3)
+  customerBenchmarking?: string
+  additionalComments?: string
 }
 
-// Sample data - Customers of Vehicle Scrapping/Recycling Companies in India
+// Sample data - Global Food Sterilization and Pasteurization Equipment Market
 const sampleCustomerData: CustomerData[] = [
   {
-    customerName: 'Ola Fleet Technologies',
-    businessType: 'Fleet Operator',
-    coreBusinessActivities: 'Ride hailing fleet management',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'Passenger Vehicles, EVs',
-    keyContactPerson: 'Hemant Bakshi',
-    designation: 'CEO - Ola Fleet',
-    emailAddress: 'h.bakshi@olafleet.com',
-    phoneNumber: '+91 80 4690 0000',
-    linkedInProfile: 'linkedin.com/in/hemantbakshi',
-    websiteUrl: 'www.olacabs.com',
-    primaryBusinessObjective: 'Compliance, cost reduction, EV transition',
-    keyPainPoints: 'Disposal of aging fleet, compliance',
-    upcomingTriggersAndInitiatives: 'Fleet renewal, EV expansion',
-    vendorSelectionCriteria: 'Cost, compliance, speed',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Long term',
-    preferredSolutionType: 'Depollution, reporting tools',
-    preferredDeploymentModel: 'Third party, LTSA',
-    performanceExpectations: 'High efficiency, fast turnaround',
-    customerBenchmarking: 'High potential customer',
-    additionalComments: 'Large aging fleet'
+    customerName: 'Nestlé India Ltd.',
+    typeOfBusiness: 'Food Processor',
+    primaryApplicationSegment: 'Dairy, Beverages',
+    facilityType: 'Processing Plant, Manufacturing Unit',
+    numberOfProcessingLines: '15',
+    geographicPresence: 'Export Oriented',
+    keyContactPerson: 'Suresh Narayanan',
+    designation: 'Chairman & Managing Director',
+    emailAddress: 's.narayanan@nestle.in',
+    phoneNumber: '+91 124 3981 000',
+    linkedInProfile: 'linkedin.com/in/sureshnarayanan',
+    websiteUrl: 'www.nestle.in',
+    annualEquipmentBudget: '$8-10 Million',
+    typicalEquipmentPurchased: 'UHT Systems, Pasteurizers, Aseptic Fillers',
+    averageProcurementLeadTime: '24-32 weeks',
+    replacementCycle: '10-12 years',
+    levelOfAutomation: 'Fully Automatic',
+    percentageWithPLCSCADA: '95%',
+    dataIntegrationScore: '9',
+    predictiveMaintenanceAdoption: 'High',
+    cybersecurityReadiness: 'Advanced',
+    plannedCapacityExpansion: '20-25%',
+    expectedNewMachineryPurchases: '5-7 major units',
+    newFacilityPlanned: 'Yes',
+    longTermOpportunityScore: '9',
+    customerBenchmarking: 'Strategic Tier 1 Customer',
+    additionalComments: 'Major dairy & beverage player, strong focus on automation'
   },
   {
-    customerName: 'Uber India Fleet Partners',
-    businessType: 'Fleet Operator',
-    coreBusinessActivities: 'Taxi fleet operations',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'Passenger vehicles',
-    keyContactPerson: 'Prabhjeet Singh',
-    designation: 'President - Uber India',
-    emailAddress: 'p.singh@uber.com',
-    phoneNumber: '+91 124 4567 800',
-    linkedInProfile: 'linkedin.com/in/prabhjeetsingh',
-    websiteUrl: 'www.uber.com/in',
-    primaryBusinessObjective: 'Compliance, fleet refresh',
-    keyPainPoints: 'ELV logistics, deregistration',
-    upcomingTriggersAndInitiatives: 'Fleet upgrade programs',
-    vendorSelectionCriteria: 'Cost, efficiency',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Medium term',
-    preferredSolutionType: 'Compliance systems',
-    preferredDeploymentModel: 'Third party',
-    performanceExpectations: 'ROI focused',
-    customerBenchmarking: 'High volume',
-    additionalComments: 'Partner driven'
-  },
-  {
-    customerName: 'BluSmart Mobility',
-    businessType: 'Fleet Operator (Electric)',
-    coreBusinessActivities: 'Electric cab fleet',
-    geographicPresence: 'NCR, Bengaluru',
-    vehicleCategoriesHandled: 'EVs',
-    keyContactPerson: 'Anmol Jaggi',
-    designation: 'Co-Founder & CEO',
-    emailAddress: 'a.jaggi@blusmart.in',
-    phoneNumber: '+91 124 4567 890',
-    linkedInProfile: 'linkedin.com/in/anmoljaggi',
-    websiteUrl: 'www.blusmart.in',
-    primaryBusinessObjective: 'Sustainability, circular economy',
-    keyPainPoints: 'EV battery disposal',
-    upcomingTriggersAndInitiatives: 'EV lifecycle management',
-    vendorSelectionCriteria: 'Compliance, ESG',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Long term',
-    preferredSolutionType: 'Battery recycling, audit tools',
-    preferredDeploymentModel: 'Third party',
-    performanceExpectations: 'High recovery, ESG goals',
-    customerBenchmarking: 'Strategic EV customer',
-    additionalComments: 'EV focused'
-  },
-  {
-    customerName: 'ORIX India Car Leasing',
-    businessType: 'Leasing Company',
-    coreBusinessActivities: 'Corporate vehicle leasing',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'Passenger vehicles',
-    keyContactPerson: 'Sandeep Gambhir',
-    designation: 'MD & CEO',
-    emailAddress: 's.gambhir@orix.co.in',
-    phoneNumber: '+91 124 4715 500',
-    linkedInProfile: 'linkedin.com/in/sandeepgambhir',
-    websiteUrl: 'www.orixindia.com',
-    primaryBusinessObjective: 'Compliance, cost control',
-    keyPainPoints: 'End of lease disposal',
-    upcomingTriggersAndInitiatives: 'Lease portfolio renewal',
-    vendorSelectionCriteria: 'Compliance, ROI',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Medium term',
-    preferredSolutionType: 'Data reporting tools',
-    preferredDeploymentModel: 'Third party',
-    performanceExpectations: 'Predictable ROI',
-    customerBenchmarking: 'High potential',
-    additionalComments: 'Corporate fleets'
-  },
-  {
-    customerName: 'Ayvens India (LeasePlan)',
-    businessType: 'Leasing Company',
-    coreBusinessActivities: 'Fleet leasing & remarketing',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'Passenger vehicles',
-    keyContactPerson: 'Rajesh Mani',
-    designation: 'Country Director',
-    emailAddress: 'r.mani@ayvens.com',
-    phoneNumber: '+91 22 6842 3000',
-    linkedInProfile: 'linkedin.com/in/rajeshmani',
-    websiteUrl: 'www.ayvens.com/in',
-    primaryBusinessObjective: 'ESG, cost optimization',
-    keyPainPoints: 'ELV processing',
-    upcomingTriggersAndInitiatives: 'Green fleet strategy',
-    vendorSelectionCriteria: 'Compliance, efficiency',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Long term',
-    preferredSolutionType: 'Traceability software',
-    preferredDeploymentModel: 'Third party',
-    performanceExpectations: 'High efficiency',
-    customerBenchmarking: 'Strategic customer',
-    additionalComments: 'Global leasing group'
-  },
-  {
-    customerName: 'Tata Steel Recycling',
-    businessType: 'Material Buyer',
-    coreBusinessActivities: 'Steel recycling',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'Passenger, commercial',
-    keyContactPerson: 'Ashish Anupam',
-    designation: 'VP - Raw Materials',
-    emailAddress: 'a.anupam@tatasteel.com',
-    phoneNumber: '+91 657 2431 000',
-    linkedInProfile: 'linkedin.com/in/ashishanupam',
-    websiteUrl: 'www.tatasteel.com',
-    primaryBusinessObjective: 'Raw material sourcing',
-    keyPainPoints: 'Scrap quality consistency',
-    upcomingTriggersAndInitiatives: 'Capacity expansion',
-    vendorSelectionCriteria: 'Quality, volume, price',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Long term',
-    preferredSolutionType: 'Sorting & shredding technology',
-    preferredDeploymentModel: 'Own + partners',
-    performanceExpectations: 'High recovery',
-    customerBenchmarking: 'Anchor buyer',
-    additionalComments: 'Steel major'
-  },
-  {
-    customerName: 'JSW Steel Recycling',
-    businessType: 'Material Buyer',
-    coreBusinessActivities: 'Scrap metal processing',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'Passenger, commercial',
-    keyContactPerson: 'Jayant Acharya',
-    designation: 'Director - Commercial',
-    emailAddress: 'j.acharya@jsw.in',
-    phoneNumber: '+91 22 4286 1000',
-    linkedInProfile: 'linkedin.com/in/jayantacharya',
-    websiteUrl: 'www.jsw.in',
-    primaryBusinessObjective: 'Circular economy',
-    keyPainPoints: 'Scrap supply volatility',
-    upcomingTriggersAndInitiatives: 'Recycling investments',
-    vendorSelectionCriteria: 'Cost, quality',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Long term',
-    preferredSolutionType: 'Metal recovery systems',
-    preferredDeploymentModel: 'Own + partners',
-    performanceExpectations: 'High throughput',
-    customerBenchmarking: 'Large buyer',
-    additionalComments: 'Industrial recycler'
-  },
-  {
-    customerName: 'Mahindra First Choice',
-    businessType: 'Used Parts Buyer',
-    coreBusinessActivities: 'Used parts distribution',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'Passenger vehicles',
-    keyContactPerson: 'Ashutosh Pandey',
-    designation: 'CEO',
-    emailAddress: 'a.pandey@mahindrafirstchoice.com',
-    phoneNumber: '+91 124 4526 300',
-    linkedInProfile: 'linkedin.com/in/ashutoshpandey',
-    websiteUrl: 'www.mahindrafirstchoice.com',
-    primaryBusinessObjective: 'Revenue, parts sourcing',
-    keyPainPoints: 'Supply of quality parts',
-    upcomingTriggersAndInitiatives: 'Used parts marketplace',
-    vendorSelectionCriteria: 'Quality, consistency',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Medium term',
-    preferredSolutionType: 'Dismantling solutions',
-    preferredDeploymentModel: 'Partner model',
-    performanceExpectations: 'ROI driven',
-    customerBenchmarking: 'Major used parts player',
-    additionalComments: 'Part of Mahindra Group'
-  },
-  {
-    customerName: 'OLX Autos India (part of OLX Group)',
-    businessType: 'Used Parts Buyer',
-    coreBusinessActivities: 'Auto resale and parts',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'Passenger vehicles',
-    keyContactPerson: 'Amit Kumar',
-    designation: 'Country Head',
-    emailAddress: 'a.kumar@olxautos.in',
-    phoneNumber: '+91 124 4688 700',
-    linkedInProfile: 'linkedin.com/in/amitkumar-olx',
-    websiteUrl: 'www.olxautos.in',
-    primaryBusinessObjective: 'Market expansion',
-    keyPainPoints: 'Part traceability',
-    upcomingTriggersAndInitiatives: 'Auto ecosystem growth',
-    vendorSelectionCriteria: 'Cost, compliance',
-    preferredVendorType: 'Local',
-    contractDurationPreference: 'Short term',
-    preferredSolutionType: 'Data tools',
-    preferredDeploymentModel: 'Partner model',
-    performanceExpectations: 'Fast processing',
-    customerBenchmarking: 'Digital platform',
-    additionalComments: 'Marketplace driven'
-  },
-  {
-    customerName: 'TVS Supply Chain Solutions',
-    businessType: 'Logistics Provider',
-    coreBusinessActivities: 'Vehicle transport & logistics',
-    geographicPresence: 'Pan India',
-    vehicleCategoriesHandled: 'All vehicle types',
-    keyContactPerson: 'R. Dinesh',
+    customerName: 'Amul (GCMMF)',
+    typeOfBusiness: 'Dairy Processor',
+    primaryApplicationSegment: 'Dairy, Juices',
+    facilityType: 'Processing Plant, Cold Storage',
+    numberOfProcessingLines: '22',
+    geographicPresence: 'Export Oriented',
+    keyContactPerson: 'Jayen Mehta',
     designation: 'Managing Director',
-    emailAddress: 'r.dinesh@tvsscs.com',
-    phoneNumber: '+91 44 2833 2000',
-    linkedInProfile: 'linkedin.com/in/rdinesh-tvs',
-    websiteUrl: 'www.tvsscs.com',
-    primaryBusinessObjective: 'Revenue, service expansion',
-    keyPainPoints: 'Handling ELVs safely',
-    upcomingTriggersAndInitiatives: 'Reverse logistics growth',
-    vendorSelectionCriteria: 'Cost, reliability',
-    preferredVendorType: 'Integrated',
-    contractDurationPreference: 'Long term',
-    preferredSolutionType: 'Logistics & tracking systems',
-    preferredDeploymentModel: 'Third party',
-    performanceExpectations: 'High efficiency',
-    customerBenchmarking: 'Key logistics partner',
-    additionalComments: 'Supports scrapping ecosystem'
+    emailAddress: 'j.mehta@amul.coop',
+    phoneNumber: '+91 2692 258506',
+    linkedInProfile: 'linkedin.com/in/jayenmehta',
+    websiteUrl: 'www.amul.com',
+    annualEquipmentBudget: '$12-15 Million',
+    typicalEquipmentPurchased: 'Pasteurizers, UHT Systems, Homogenizers',
+    averageProcurementLeadTime: '28-36 weeks',
+    replacementCycle: '12-15 years',
+    levelOfAutomation: 'Semi Automatic',
+    percentageWithPLCSCADA: '75%',
+    dataIntegrationScore: '7',
+    predictiveMaintenanceAdoption: 'Medium',
+    cybersecurityReadiness: 'Intermediate',
+    plannedCapacityExpansion: '30-35%',
+    expectedNewMachineryPurchases: '8-10 major units',
+    newFacilityPlanned: 'Yes',
+    longTermOpportunityScore: '10',
+    customerBenchmarking: 'Strategic Tier 1 Customer',
+    additionalComments: 'Largest dairy cooperative, aggressive expansion plans'
+  },
+  {
+    customerName: 'Mother Dairy Fruit & Vegetable Pvt. Ltd.',
+    typeOfBusiness: 'Dairy Processor',
+    primaryApplicationSegment: 'Dairy, Beverages, Juices',
+    facilityType: 'Processing Plant, Distribution',
+    numberOfProcessingLines: '12',
+    geographicPresence: 'Regional',
+    keyContactPerson: 'Manish Bandlish',
+    designation: 'Managing Director',
+    emailAddress: 'm.bandlish@motherdairy.com',
+    phoneNumber: '+91 11 2652 9400',
+    linkedInProfile: 'linkedin.com/in/manishbandlish',
+    websiteUrl: 'www.motherdairy.com',
+    annualEquipmentBudget: '$5-7 Million',
+    typicalEquipmentPurchased: 'Pasteurizers, Homogenizers, Aseptic Systems',
+    averageProcurementLeadTime: '20-28 weeks',
+    replacementCycle: '10-12 years',
+    levelOfAutomation: 'Semi Automatic',
+    percentageWithPLCSCADA: '70%',
+    dataIntegrationScore: '6',
+    predictiveMaintenanceAdoption: 'Medium',
+    cybersecurityReadiness: 'Intermediate',
+    plannedCapacityExpansion: '15-20%',
+    expectedNewMachineryPurchases: '4-6 major units',
+    newFacilityPlanned: 'No',
+    longTermOpportunityScore: '7',
+    customerBenchmarking: 'High Potential Customer',
+    additionalComments: 'Strong regional player, focus on dairy & beverages'
+  },
+  {
+    customerName: 'Britannia Industries Ltd.',
+    typeOfBusiness: 'Food Processor',
+    primaryApplicationSegment: 'Dairy, Bakery',
+    facilityType: 'Manufacturing Unit, Processing Plant',
+    numberOfProcessingLines: '18',
+    geographicPresence: 'Export Oriented',
+    keyContactPerson: 'Varun Berry',
+    designation: 'Managing Director',
+    emailAddress: 'v.berry@britannia.co.in',
+    phoneNumber: '+91 33 2238 7474',
+    linkedInProfile: 'linkedin.com/in/varunberry',
+    websiteUrl: 'www.britannia.co.in',
+    annualEquipmentBudget: '$6-8 Million',
+    typicalEquipmentPurchased: 'Pasteurizers, Sterilizers, UHT Systems',
+    averageProcurementLeadTime: '22-30 weeks',
+    replacementCycle: '10-12 years',
+    levelOfAutomation: 'Fully Automatic',
+    percentageWithPLCSCADA: '90%',
+    dataIntegrationScore: '8',
+    predictiveMaintenanceAdoption: 'High',
+    cybersecurityReadiness: 'Advanced',
+    plannedCapacityExpansion: '18-22%',
+    expectedNewMachineryPurchases: '5-7 major units',
+    newFacilityPlanned: 'Yes',
+    longTermOpportunityScore: '8',
+    customerBenchmarking: 'Strategic Tier 1 Customer',
+    additionalComments: 'Premium food brand, strong automation focus'
+  },
+  {
+    customerName: 'Parle Agro Pvt. Ltd.',
+    typeOfBusiness: 'Beverage Manufacturer',
+    primaryApplicationSegment: 'Juices & Beverages',
+    facilityType: 'Manufacturing Unit, Processing Plant',
+    numberOfProcessingLines: '14',
+    geographicPresence: 'Regional',
+    keyContactPerson: 'Nadia Chauhan',
+    designation: 'Joint Managing Director',
+    emailAddress: 'n.chauhan@parleagro.com',
+    phoneNumber: '+91 22 6617 8888',
+    linkedInProfile: 'linkedin.com/in/nadiachauhan',
+    websiteUrl: 'www.parleagro.com',
+    annualEquipmentBudget: '$4-6 Million',
+    typicalEquipmentPurchased: 'Pasteurizers, UHT Systems, Aseptic Fillers',
+    averageProcurementLeadTime: '18-24 weeks',
+    replacementCycle: '8-10 years',
+    levelOfAutomation: 'Semi Automatic',
+    percentageWithPLCSCADA: '65%',
+    dataIntegrationScore: '6',
+    predictiveMaintenanceAdoption: 'Medium',
+    cybersecurityReadiness: 'Intermediate',
+    plannedCapacityExpansion: '12-15%',
+    expectedNewMachineryPurchases: '3-5 major units',
+    newFacilityPlanned: 'No',
+    longTermOpportunityScore: '6',
+    customerBenchmarking: 'High Potential Customer',
+    additionalComments: 'Strong beverage portfolio, expanding capacity'
+  },
+  {
+    customerName: 'ITC Ltd. - Foods Division',
+    typeOfBusiness: 'Food Processor',
+    primaryApplicationSegment: 'Meat & Seafood, Dairy',
+    facilityType: 'Processing Plant, Manufacturing Unit',
+    numberOfProcessingLines: '10',
+    geographicPresence: 'Export Oriented',
+    keyContactPerson: 'Hemant Malik',
+    designation: 'Divisional Chief Executive',
+    emailAddress: 'h.malik@itc.in',
+    phoneNumber: '+91 33 2288 9371',
+    linkedInProfile: 'linkedin.com/in/hemantmalik-itc',
+    websiteUrl: 'www.itcportal.com',
+    annualEquipmentBudget: '$7-9 Million',
+    typicalEquipmentPurchased: 'Sterilizers, Pasteurizers, Retort Systems',
+    averageProcurementLeadTime: '24-32 weeks',
+    replacementCycle: '12-14 years',
+    levelOfAutomation: 'Fully Automatic',
+    percentageWithPLCSCADA: '85%',
+    dataIntegrationScore: '8',
+    predictiveMaintenanceAdoption: 'High',
+    cybersecurityReadiness: 'Advanced',
+    plannedCapacityExpansion: '25-30%',
+    expectedNewMachineryPurchases: '6-8 major units',
+    newFacilityPlanned: 'Yes',
+    longTermOpportunityScore: '9',
+    customerBenchmarking: 'Strategic Tier 1 Customer',
+    additionalComments: 'Diversified conglomerate, strong expansion in foods'
+  },
+  {
+    customerName: 'Heritage Foods Ltd.',
+    typeOfBusiness: 'Dairy Processor',
+    primaryApplicationSegment: 'Dairy',
+    facilityType: 'Processing Plant, Cold Storage',
+    numberOfProcessingLines: '8',
+    geographicPresence: 'Regional',
+    keyContactPerson: 'N. Bhuvaneswari',
+    designation: 'Managing Director',
+    emailAddress: 'n.bhuvaneswari@heritagefoods.in',
+    phoneNumber: '+91 40 2331 2544',
+    linkedInProfile: 'linkedin.com/in/bhuvaneswari-heritage',
+    websiteUrl: 'www.heritagefoods.in',
+    annualEquipmentBudget: '$3-5 Million',
+    typicalEquipmentPurchased: 'Pasteurizers, Homogenizers',
+    averageProcurementLeadTime: '16-24 weeks',
+    replacementCycle: '10-12 years',
+    levelOfAutomation: 'Semi Automatic',
+    percentageWithPLCSCADA: '60%',
+    dataIntegrationScore: '5',
+    predictiveMaintenanceAdoption: 'Low',
+    cybersecurityReadiness: 'Basic',
+    plannedCapacityExpansion: '10-15%',
+    expectedNewMachineryPurchases: '2-4 major units',
+    newFacilityPlanned: 'No',
+    longTermOpportunityScore: '5',
+    customerBenchmarking: 'Medium Potential Customer',
+    additionalComments: 'Regional dairy player, moderate growth'
+  },
+  {
+    customerName: 'Hatsun Agro Product Ltd.',
+    typeOfBusiness: 'Dairy Processor',
+    primaryApplicationSegment: 'Dairy, Ice Cream',
+    facilityType: 'Processing Plant, Manufacturing Unit',
+    numberOfProcessingLines: '16',
+    geographicPresence: 'Regional',
+    keyContactPerson: 'R.G. Chandramogan',
+    designation: 'Chairman & Managing Director',
+    emailAddress: 'rg.chandramogan@hatsun.com',
+    phoneNumber: '+91 44 2836 5555',
+    linkedInProfile: 'linkedin.com/in/rgchandramogan',
+    websiteUrl: 'www.hatsun.com',
+    annualEquipmentBudget: '$5-7 Million',
+    typicalEquipmentPurchased: 'Pasteurizers, UHT Systems, Freezers',
+    averageProcurementLeadTime: '20-28 weeks',
+    replacementCycle: '10-12 years',
+    levelOfAutomation: 'Semi Automatic',
+    percentageWithPLCSCADA: '70%',
+    dataIntegrationScore: '6',
+    predictiveMaintenanceAdoption: 'Medium',
+    cybersecurityReadiness: 'Intermediate',
+    plannedCapacityExpansion: '20-25%',
+    expectedNewMachineryPurchases: '4-6 major units',
+    newFacilityPlanned: 'Yes',
+    longTermOpportunityScore: '7',
+    customerBenchmarking: 'High Potential Customer',
+    additionalComments: 'Fast growing dairy player, strong South India presence'
+  },
+  {
+    customerName: 'PepsiCo India Holdings',
+    typeOfBusiness: 'Beverage Manufacturer',
+    primaryApplicationSegment: 'Juices & Beverages',
+    facilityType: 'Manufacturing Unit',
+    numberOfProcessingLines: '20',
+    geographicPresence: 'Export Oriented',
+    keyContactPerson: 'Ahmed ElSheikh',
+    designation: 'President - PepsiCo India',
+    emailAddress: 'a.elsheikh@pepsico.com',
+    phoneNumber: '+91 124 433 6000',
+    linkedInProfile: 'linkedin.com/in/ahmedelsheikhpepsico',
+    websiteUrl: 'www.pepsicoindia.co.in',
+    annualEquipmentBudget: '$10-12 Million',
+    typicalEquipmentPurchased: 'Pasteurizers, UHT Systems, Aseptic Fillers',
+    averageProcurementLeadTime: '26-34 weeks',
+    replacementCycle: '10-12 years',
+    levelOfAutomation: 'Fully Automatic',
+    percentageWithPLCSCADA: '100%',
+    dataIntegrationScore: '10',
+    predictiveMaintenanceAdoption: 'High',
+    cybersecurityReadiness: 'Advanced',
+    plannedCapacityExpansion: '15-20%',
+    expectedNewMachineryPurchases: '7-9 major units',
+    newFacilityPlanned: 'Yes',
+    longTermOpportunityScore: '10',
+    customerBenchmarking: 'Strategic Tier 1 Customer',
+    additionalComments: 'Global beverage giant, highest automation standards'
+  },
+  {
+    customerName: 'Coca-Cola India Pvt. Ltd.',
+    typeOfBusiness: 'Beverage Manufacturer',
+    primaryApplicationSegment: 'Juices & Beverages',
+    facilityType: 'Manufacturing Unit, Processing Plant',
+    numberOfProcessingLines: '18',
+    geographicPresence: 'Export Oriented',
+    keyContactPerson: 'Sanket Ray',
+    designation: 'President & CEO',
+    emailAddress: 's.ray@coca-cola.com',
+    phoneNumber: '+91 124 238 6000',
+    linkedInProfile: 'linkedin.com/in/sanketray',
+    websiteUrl: 'www.coca-colaindia.com',
+    annualEquipmentBudget: '$10-12 Million',
+    typicalEquipmentPurchased: 'Pasteurizers, Aseptic Systems, UHT Systems',
+    averageProcurementLeadTime: '26-34 weeks',
+    replacementCycle: '10-12 years',
+    levelOfAutomation: 'Fully Automatic',
+    percentageWithPLCSCADA: '100%',
+    dataIntegrationScore: '10',
+    predictiveMaintenanceAdoption: 'High',
+    cybersecurityReadiness: 'Advanced',
+    plannedCapacityExpansion: '15-18%',
+    expectedNewMachineryPurchases: '6-8 major units',
+    newFacilityPlanned: 'Yes',
+    longTermOpportunityScore: '10',
+    customerBenchmarking: 'Strategic Tier 1 Customer',
+    additionalComments: 'Global leader, advanced technology adoption'
   }
 ]
 
-interface PrepositionProps {
+interface PropositionProps {
   title: string
   isOpen: boolean
   onToggle: () => void
   children: React.ReactNode
 }
 
-function Preposition({ title, isOpen, onToggle, children }: PrepositionProps) {
+function Proposition({ title, isOpen, onToggle, children }: PropositionProps) {
   return (
     <div className="border border-gray-200 rounded-lg mb-4">
       <button
@@ -314,61 +369,146 @@ interface CustomerIntelligenceDatabaseProps {
 }
 
 export default function CustomerIntelligenceDatabase({ title }: CustomerIntelligenceDatabaseProps) {
-  const [openPreposition, setOpenPreposition] = useState<number | null>(1)
+  const [openProposition, setOpenProposition] = useState<number | null>(1)
 
-  const togglePreposition = (num: number) => {
-    setOpenPreposition(openPreposition === num ? null : num)
+  const toggleProposition = (num: number) => {
+    setOpenProposition(openProposition === num ? null : num)
   }
 
-  // Common Customer Information header cells (5 columns)
+  // Customer Information header cells (6 columns)
   const renderCustomerInfoHeaders = () => (
     <>
-      <th className="bg-[#E8D4B8] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-        <div>Customer/Company Name</div>
+      <th className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        Customer Name/Company Name
       </th>
-      <th className="bg-[#E8D4B8] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-        <div>Business Type</div>
-        <div className="font-normal text-[10px] text-gray-600">OEM Partner / Independent / Scrapper / Recycler / Fleet Operator</div>
+      <th className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        <div>Type of Business</div>
+        <div className="font-normal text-[10px] text-gray-600">(Food Processor, Beverage Manufacturer, Dairy Processor, Meat Processor)</div>
       </th>
-      <th className="bg-[#E8D4B8] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-        <div>Core Business Activities</div>
-        <div className="font-normal text-[10px] text-gray-600">Scrapping / Dismantling / Recycling / Logistics</div>
+      <th className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        <div>Primary Application Segment</div>
+        <div className="font-normal text-[10px] text-gray-600">(Dairy, Juices & Beverages, Meat & Seafood)</div>
       </th>
-      <th className="bg-[#E8D4B8] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
+      <th className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+        <div>Facility Type</div>
+        <div className="font-normal text-[10px] text-gray-600">(Processing Plant, Manufacturing Unit, Cold Storage, Distribution)</div>
+      </th>
+      <th className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
+        Number of Processing Lines
+      </th>
+      <th className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
         <div>Geographic Presence</div>
-        <div className="font-normal text-[10px] text-gray-600">Pan India / Regional / Local</div>
-      </th>
-      <th className="bg-[#E8D4B8] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-        <div>Vehicle Categories Handled</div>
-        <div className="font-normal text-[10px] text-gray-600">Passenger Vehicles, Commercial Vehicles, Two Wheelers EVs</div>
+        <div className="font-normal text-[10px] text-gray-600">(Local, Regional, Export Oriented)</div>
       </th>
     </>
   )
 
-  // Common Contact Details header cells (6 columns)
+  // Contact Details header cells (6 columns)
   const renderContactHeaders = () => (
     <>
-      <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Key Contact Person</th>
-      <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Designation/Role</th>
-      <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Email Address</th>
-      <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Phone/WhatsApp Number</th>
-      <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">LinkedIn Profile</th>
-      <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Website URL</th>
+      <th className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Key Contact Person</th>
+      <th className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Designation/Role</th>
+      <th className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Email Address</th>
+      <th className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Phone/WhatsApp Number</th>
+      <th className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">LinkedIn Profile</th>
+      <th className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap">Website URL</th>
     </>
   )
 
-  // Common Customer Information data cells (5 columns)
+  // Procurement & Purchase Metrics header cells (4 columns)
+  const renderProcurementHeaders = () => (
+    <>
+      <th className="bg-[#FFE4C4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        <div>Annual Equipment Purchase Budget</div>
+        <div className="font-normal text-[10px] text-gray-600">(US$)</div>
+      </th>
+      <th className="bg-[#FFE4C4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
+        <div>Typical Equipment Purchased</div>
+        <div className="font-normal text-[10px] text-gray-600">(Sterilizers, Pasteurizers, UHT Systems)</div>
+      </th>
+      <th className="bg-[#FFE4C4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        <div>Average Procurement Lead Time</div>
+        <div className="font-normal text-[10px] text-gray-600">(Weeks)</div>
+      </th>
+      <th className="bg-[#FFE4C4] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        <div>Replacement Cycle of Machinery</div>
+        <div className="font-normal text-[10px] text-gray-600">(Years)</div>
+      </th>
+    </>
+  )
+
+  // Digital & Technology Adoption Metrics header cells (5 columns)
+  const renderDigitalTechHeaders = () => (
+    <>
+      <th className="bg-[#FFE4E1] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
+        <div>Level of Automation</div>
+        <div className="font-normal text-[10px] text-gray-600">(Manual, Semi Automatic, Fully)</div>
+      </th>
+      <th className="bg-[#FFE4E1] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        <div>Percentage of Lines with PLC or SCADA Control</div>
+      </th>
+      <th className="bg-[#FFE4E1] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        <div>Data Integration Capability Score</div>
+        <div className="font-normal text-[10px] text-gray-600">(from 1 to 10)</div>
+      </th>
+      <th className="bg-[#FFE4E1] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+        <div>Predictive Maintenance Tools Adoption</div>
+        <div className="font-normal text-[10px] text-gray-600">(Low, Medium, High)</div>
+      </th>
+      <th className="bg-[#FFE4E1] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+        <div>Cybersecurity and Data Compliance Readiness</div>
+        <div className="font-normal text-[10px] text-gray-600">(Basic, Intermediate, Advanced)</div>
+      </th>
+    </>
+  )
+
+  // Future Demand & Expansion Metrics header cells (4 columns)
+  const renderFutureDemandHeaders = () => (
+    <>
+      <th className="bg-[#F0E68C] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+        <div>Planned Capacity Expansion in Next 3 Years</div>
+        <div className="font-normal text-[10px] text-gray-600">(Percentage or Volume)</div>
+      </th>
+      <th className="bg-[#F0E68C] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+        <div>Expected New Machinery Purchases in Next 3 Years</div>
+      </th>
+      <th className="bg-[#F0E68C] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
+        <div>New Facility Construction Planned</div>
+        <div className="font-normal text-[10px] text-gray-600">(Yes or No)</div>
+      </th>
+      <th className="bg-[#F0E68C] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
+        <div>Long Term Opportunity Score</div>
+        <div className="font-normal text-[10px] text-gray-600">[1 to 10]</div>
+      </th>
+    </>
+  )
+
+  // CMI Insights header cells (2 columns)
+  const renderCMIHeaders = () => (
+    <>
+      <th className="bg-[#ADD8E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
+        <div>Customer Benchmarking Summary</div>
+        <div className="font-normal text-[10px] text-gray-600">(Potential Customers)</div>
+      </th>
+      <th className="bg-[#ADD8E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+        <div>Additional Comments/Notes by CMI team</div>
+      </th>
+    </>
+  )
+
+  // Customer Information data cells (6 columns)
   const renderCustomerInfoCells = (customer: CustomerData) => (
     <>
       <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerName}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.businessType}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.coreBusinessActivities}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.typeOfBusiness}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.primaryApplicationSegment}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.facilityType}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.numberOfProcessingLines}</td>
       <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.geographicPresence}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.vehicleCategoriesHandled}</td>
     </>
   )
 
-  // Common Contact Details data cells (6 columns)
+  // Contact Details data cells (6 columns)
   const renderContactCells = (customer: CustomerData) => (
     <>
       <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyContactPerson}</td>
@@ -386,100 +526,38 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     </>
   )
 
-  // Professional Drivers header cells (3 columns)
-  const renderProfessionalDriversHeaders = () => (
+  // Procurement & Purchase Metrics data cells (4 columns)
+  const renderProcurementCells = (customer: CustomerData) => (
     <>
-      <th className="bg-[#98FB98] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
-        <div>Primary Business Objective</div>
-        <div className="font-normal text-[10px] text-gray-600">Compliance / Revenue / Sustainability / Expansion / Circular Economy Focus Level / ESG and Sustainability Targets / EV and Battery Recycling / Interest / Expansion Plans / New Facilities / Capacity Upgrade</div>
-      </th>
-      <th className="bg-[#98FB98] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
-        <div>Key Pain Points</div>
-        <div className="font-normal text-[10px] text-gray-600">ELV Supply Availability / Disposal of aging fleet / EV battery disposal / End of lease disposal</div>
-      </th>
-      <th className="bg-[#98FB98] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
-        <div>Upcoming Triggers and Initiatives</div>
-        <div className="font-normal text-[10px] text-gray-600">Fleet renewal / EV expansion / Fleet upgrade programs / EV lifecycle management / Lease portfolio renewal / Recycling investments</div>
-      </th>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.annualEquipmentBudget}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.typicalEquipmentPurchased}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.averageProcurementLeadTime}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.replacementCycle}</td>
     </>
   )
 
-  // Professional Drivers data cells
-  const renderProfessionalDriversCells = (customer: CustomerData) => (
+  // Digital & Technology Adoption Metrics data cells (5 columns)
+  const renderDigitalTechCells = (customer: CustomerData) => (
     <>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.primaryBusinessObjective}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyPainPoints}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.upcomingTriggersAndInitiatives}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.levelOfAutomation}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.percentageWithPLCSCADA}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.dataIntegrationScore}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.predictiveMaintenanceAdoption}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.cybersecurityReadiness}</td>
     </>
   )
 
-  // Purchasing Behaviour Metrics header cells (3 columns)
-  const renderPurchasingHeaders = () => (
+  // Future Demand & Expansion Metrics data cells (4 columns)
+  const renderFutureDemandCells = (customer: CustomerData) => (
     <>
-      <th className="bg-[#E0CFE0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-        <div>Vendor Selection Criteria</div>
-        <div className="font-normal text-[10px] text-gray-600">Cost, compliance, speed</div>
-      </th>
-      <th className="bg-[#E0CFE0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-        <div>Preferred Vendor Type</div>
-        <div className="font-normal text-[10px] text-gray-600">Local / Global / Integrated</div>
-      </th>
-      <th className="bg-[#E0CFE0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-        <div>Contract Duration Preference</div>
-      </th>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.plannedCapacityExpansion}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.expectedNewMachineryPurchases}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.newFacilityPlanned}</td>
+      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.longTermOpportunityScore}</td>
     </>
   )
 
-  // Purchasing Behaviour Metrics data cells
-  const renderPurchasingCells = (customer: CustomerData) => (
-    <>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.vendorSelectionCriteria}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.preferredVendorType}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.contractDurationPreference}</td>
-    </>
-  )
-
-  // Solution Requirements header cells (3 columns)
-  const renderSolutionHeaders = () => (
-    <>
-      <th className="bg-[#FFE4B5] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[250px]">
-        <div>Preferred Solution Type</div>
-        <div className="font-normal text-[10px] text-gray-600">(Depollution and Hazardous Waste Handling Systems / Battery Recycling and EV Processing Solutions / Data Reporting and Audit Tools)</div>
-      </th>
-      <th className="bg-[#FFE4B5] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
-        <div>Preferred Deployment Model</div>
-        <div className="font-normal text-[10px] text-gray-600">Own Facility / JV / Third Party / Long Term Service Agreement Interest / Battery recycling, audit tools</div>
-      </th>
-      <th className="bg-[#FFE4B5] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[250px]">
-        <div>Performance Expectations</div>
-        <div className="font-normal text-[10px] text-gray-600">Processing Efficiency Targets / Recovery Rate Expectations / Environmental Impact Reduction Goals / Third party, LTSA / Own +</div>
-      </th>
-    </>
-  )
-
-  // Solution Requirements data cells
-  const renderSolutionCells = (customer: CustomerData) => (
-    <>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.preferredSolutionType}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.preferredDeploymentModel}</td>
-      <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.performanceExpectations}</td>
-    </>
-  )
-
-  // CMI Insights header cells (2 columns)
-  const renderCMIHeaders = () => (
-    <>
-      <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-        <div>Customer Benchmarking Summary</div>
-        <div className="font-normal text-[10px] text-gray-600">(Potential Customers)</div>
-      </th>
-      <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-        <div>Additional Comments/Notes By CMI team</div>
-      </th>
-    </>
-  )
-
-  // CMI Insights data cells
+  // CMI Insights data cells (2 columns)
   const renderCMICells = (customer: CustomerData) => (
     <>
       <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerBenchmarking}</td>
@@ -487,16 +565,16 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     </>
   )
 
-  // Proposition 1 Table - Customer Information (5) + Contact Details (6) = 11 columns
-  const renderPreposition1Table = () => (
+  // Proposition 1 Table - Customer Information (6) + Contact Details (6) = 12 columns
+  const renderProposition1Table = () => (
     <div className="overflow-x-auto">
       <table className="min-w-full border-collapse">
         <thead>
           <tr>
-            <th colSpan={5} className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={6} className="bg-[#C8A882] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Customer Information
             </th>
-            <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={6} className="bg-[#5DADE2] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Contact Details
             </th>
           </tr>
@@ -517,26 +595,26 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     </div>
   )
 
-  // Proposition 2 Table - Customer Info (5) + Contact (6) + Professional Drivers (3) = 14 columns
-  const renderPreposition2Table = () => (
+  // Proposition 2 Table - Customer Info (6) + Contact (6) + Procurement (4) = 16 columns
+  const renderProposition2Table = () => (
     <div className="overflow-x-auto">
       <table className="min-w-full border-collapse">
         <thead>
           <tr>
-            <th colSpan={5} className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={6} className="bg-[#C8A882] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Customer Information
             </th>
-            <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={6} className="bg-[#5DADE2] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Contact Details
             </th>
-            <th colSpan={3} className="bg-[#90EE90] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Professional Drivers
+            <th colSpan={4} className="bg-[#F4D03F] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Procurement & Purchase Metrics
             </th>
           </tr>
           <tr className="bg-gray-100">
             {renderCustomerInfoHeaders()}
             {renderContactHeaders()}
-            {renderProfessionalDriversHeaders()}
+            {renderProcurementHeaders()}
           </tr>
         </thead>
         <tbody>
@@ -544,7 +622,7 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
             <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
               {renderCustomerInfoCells(customer)}
               {renderContactCells(customer)}
-              {renderProfessionalDriversCells(customer)}
+              {renderProcurementCells(customer)}
             </tr>
           ))}
         </tbody>
@@ -552,37 +630,37 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     </div>
   )
 
-  // Proposition 3 Table - All sections: Customer Info (5) + Contact (6) + Professional Drivers (3) + Purchasing (3) + Solution (3) + CMI (2) = 22 columns
-  const renderPreposition3Table = () => (
+  // Proposition 3 Table - All sections: Customer Info (6) + Contact (6) + Procurement (4) + Digital (5) + Future (4) + CMI (2) = 27 columns
+  const renderProposition3Table = () => (
     <div className="overflow-x-auto">
       <table className="min-w-full border-collapse">
         <thead>
           <tr>
-            <th colSpan={5} className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={6} className="bg-[#C8A882] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Customer Information
             </th>
-            <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={6} className="bg-[#5DADE2] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Contact Details
             </th>
-            <th colSpan={3} className="bg-[#90EE90] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Professional Drivers
+            <th colSpan={4} className="bg-[#F4D03F] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Procurement & Purchase Metrics
             </th>
-            <th colSpan={3} className="bg-[#D8BFD8] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Purchasing Behaviour Metrics
+            <th colSpan={5} className="bg-[#F1948A] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Digital & Technology Adoption Metrics
             </th>
-            <th colSpan={3} className="bg-[#FFDAB9] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Solution Requirements
+            <th colSpan={4} className="bg-[#F4E96C] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Future Demand & Expansion Metrics
             </th>
-            <th colSpan={2} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={2} className="bg-[#85C1E9] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               CMI Insights
             </th>
           </tr>
           <tr className="bg-gray-100">
             {renderCustomerInfoHeaders()}
             {renderContactHeaders()}
-            {renderProfessionalDriversHeaders()}
-            {renderPurchasingHeaders()}
-            {renderSolutionHeaders()}
+            {renderProcurementHeaders()}
+            {renderDigitalTechHeaders()}
+            {renderFutureDemandHeaders()}
             {renderCMIHeaders()}
           </tr>
         </thead>
@@ -591,9 +669,9 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
             <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
               {renderCustomerInfoCells(customer)}
               {renderContactCells(customer)}
-              {renderProfessionalDriversCells(customer)}
-              {renderPurchasingCells(customer)}
-              {renderSolutionCells(customer)}
+              {renderProcurementCells(customer)}
+              {renderDigitalTechCells(customer)}
+              {renderFutureDemandCells(customer)}
               {renderCMICells(customer)}
             </tr>
           ))}
@@ -606,29 +684,29 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     <div className="w-full">
       <h2 className="text-xl font-bold text-black mb-6">Customer Intelligence Database</h2>
 
-      <Preposition
+      <Proposition
         title="Proposition 1 - Basic"
-        isOpen={openPreposition === 1}
-        onToggle={() => togglePreposition(1)}
+        isOpen={openProposition === 1}
+        onToggle={() => toggleProposition(1)}
       >
-        {renderPreposition1Table()}
-      </Preposition>
+        {renderProposition1Table()}
+      </Proposition>
 
-      <Preposition
+      <Proposition
         title="Proposition 2 - Advanced"
-        isOpen={openPreposition === 2}
-        onToggle={() => togglePreposition(2)}
+        isOpen={openProposition === 2}
+        onToggle={() => toggleProposition(2)}
       >
-        {renderPreposition2Table()}
-      </Preposition>
+        {renderProposition2Table()}
+      </Proposition>
 
-      <Preposition
+      <Proposition
         title="Proposition 3 - Premium"
-        isOpen={openPreposition === 3}
-        onToggle={() => togglePreposition(3)}
+        isOpen={openProposition === 3}
+        onToggle={() => toggleProposition(3)}
       >
-        {renderPreposition3Table()}
-      </Preposition>
+        {renderProposition3Table()}
+      </Proposition>
     </div>
   )
 }
